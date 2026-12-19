@@ -88,10 +88,11 @@ Computer-Science-RAG-Chatbot-Coding-Concept-Assistant/
 
 - **Document Ingestion Pipeline**: Upload multiple `.pdf`, `.docx`, or `.txt` files with strict extension/size validation, filename sanitization, SHA-256 duplicate protection, text cleaning, page-number preservation, and table extraction for DOCX.
 - **Persistent ChromaDB Vector Store**: Dedicated `cs_knowledge_base` collection with cosine similarity, configurable `CHUNK_SIZE`, `CHUNK_OVERLAP`, `TOP_K`, `SIMILARITY_THRESHOLD`, metadata filtering by CS subject, and full vector cleanup on delete.
-- **Grounded RAG Answers**: Prioritizes retrieved study material over general knowledge and explicitly warns when no matching study material is found — never fabricates citations.
+- **Grounded RAG & Dual Chat Modes**: Switch between **`RAG Only`** (strictly answers from uploaded local ChromaDB notes) and **`CS Expert + RAG`** (prioritizes local notes and also answers any CS question using expert prompting) — never fabricates citations.
 - **Beginner-Friendly & Coding Assistant Modes**: Simple definition → detailed explanation → practical example → code example (Python/C/C++/Java) → output explanation → real-world uses & Big-O complexity.
 - **Context-Aware Multi-Turn Chat**: Persists conversations in SQLite, supports follow-up questions with query contextualization, and allows clearing single or all conversations.
-- **Pluggable LLM Provider**: Defaults to local **Ollama** (`llama3.2`), switchable to any OpenAI-compatible API via environment variables.
+- **Local-First Embeddings & Vector Store**: Uses persistent local ChromaDB and `all-MiniLM-L6-v2` with offline local-cache loading (`EMBEDDING_LOCAL_ONLY=true`).
+- **Pluggable LLM Provider**: Switch between **Mistral Local**, **Ollama**, or an **OpenAI-compatible API** via environment variables or the sidebar dropdown.
 - **Modern React UI**: Responsive ChatGPT-like dark interface with conversation sidebar, subject filter, Beginner Mode toggle, Markdown + copyable code blocks, expandable source reference cards with similarity meters, drag-and-drop uploads, and live backend health status.
 
 ---
@@ -102,7 +103,7 @@ Computer-Science-RAG-Chatbot-Coding-Concept-Assistant/
 
 - **Python 3.10+** (tested on Python 3.12)
 - **Node.js 18+** & **npm**
-- **Ollama** (for local LLM inference): https://ollama.com/download
+- **Ollama** (optional, for local LLM inference)
 
 ### 1. Install and Start Ollama
 
@@ -147,10 +148,10 @@ python evaluate_rag.py
 Start the FastAPI backend server:
 
 ```bash
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn app.main:app --reload
 ```
 
-Interactive Swagger docs are available at: `http://127.0.0.1:8000/docs`
+Interactive Swagger docs are available at the `/docs` path on your running backend server.
 
 ### 3. Frontend Setup
 
@@ -162,35 +163,24 @@ npm install
 npm run dev
 ```
 
-Open the application in your browser at: `http://localhost:5173`
+Open the local dev address printed by Vite in your browser.
 
-*(The Vite dev server automatically proxies `/api/*` requests to `http://127.0.0.1:8000`.)*
+*(The Vite dev server automatically proxies `/api/*` requests to the backend.)*
 
 ---
 
-## Switching LLM Providers (Mistral Local / Ollama / API)
+## Configuration (Environment Variables)
 
-You can switch providers from the **LLM Provider** dropdown in the React sidebar (no restart needed), per request via `"llm_provider"` in `POST /api/chat`, or by editing `backend/.env`:
+Configure providers, local embeddings, and chat modes strictly inside `backend/.env` (never commit `.env` to Git). Switch LLM providers from the **LLM Provider** dropdown in the sidebar or per request via `"llm_provider"` in `POST /api/chat`.
 
-```env
-# Choose: "mistral_local", "ollama", or "openai_compatible"
-LLM_PROVIDER=mistral_local
+- **`LLM_PROVIDER`**: `mistral_local`, `ollama`, or `openai_compatible`
+- **`MISTRAL_LOCAL_URL` / `MISTRAL_LOCAL_MODEL`**: Set your Mistral server address and model name in `backend/.env`
+- **`OLLAMA_BASE_URL` / `OLLAMA_MODEL`**: Set your local Ollama address and model name in `backend/.env`
+- **`OPENAI_API_BASE_URL` / `OPENAI_API_KEY` / `OPENAI_MODEL`**: Optional API-based LLM configuration (store secrets only in `backend/.env`)
+- **`EMBEDDING_MODEL` / `EMBEDDING_LOCAL_ONLY`**: Defaults to `all-MiniLM-L6-v2` running strictly from local cache
+- **`DEFAULT_CHAT_MODE`**: `cs_expert` or `rag_only`
 
-# Mistral Local (Ollama-compatible server)
-MISTRAL_LOCAL_URL=http://122.163.121.176:3041
-MISTRAL_LOCAL_MODEL=mistral-small:24b
-
-# Local Ollama
-OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=llama3.2
-
-# Optional OpenAI-compatible API
-OPENAI_API_BASE_URL=https://api.openai.com/v1
-OPENAI_API_KEY=your_api_key_here
-OPENAI_MODEL=gpt-4o-mini
-```
-
-API keys stay strictly in `backend/.env` and are never exposed to the frontend.
+No credentials, server addresses, or API keys are exposed in frontend code or documentation.
 
 ---
 
