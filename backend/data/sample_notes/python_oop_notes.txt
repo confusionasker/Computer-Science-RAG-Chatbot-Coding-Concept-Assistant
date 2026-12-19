@@ -1,0 +1,34 @@
+# Python & Object-Oriented Programming - Core Study Notes
+
+## Four Pillars of OOP
+1. **Encapsulation**: Bundling data (attributes) and methods into a single class while restricting direct access to internal state.
+2. **Abstraction**: Hiding complex implementation details and exposing only essential interfaces (e.g., abstract base classes in Python via `abc.ABC`).
+3. **Inheritance**: Allowing a child/subclass to reuse and extend attributes and methods from a parent/superclass.
+4. **Polymorphism**: Enabling different classes to respond to the same method name in their own specific way (method overriding and duck typing in Python).
+
+---
+
+## Python Lists, Tuples, Sets, and Dictionaries
+- **List (`[]`)**: Ordered, mutable, allows duplicates. Index access O(1), append amortized O(1), membership test `x in list` O(n).
+- **Tuple (`()`)**: Ordered, immutable, allows duplicates. Hashable when elements are hashable, so tuples can be dictionary keys.
+- **Set (`{}`)**: Unordered, mutable, unique elements only. Backed by a hash table; average lookup/insert/delete is O(1).
+- **Dictionary (`{k: v}`)**: Key-value hash table (preserves insertion order in Python 3.7+). Average lookup/insert/delete is O(1).
+
+---
+
+## Mutable Default Argument Pitfall in Python
+A classic Python bug is using a mutable object such as `[]` or `{}` as a default parameter:
+```python
+# Buggy: the same list is reused across calls
+def add_item(item, items=[]):
+    items.append(item)
+    return items
+
+# Fixed: use None as the default
+def add_item_fixed(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+```
+Default parameter values are evaluated once at function definition time, not on each call.

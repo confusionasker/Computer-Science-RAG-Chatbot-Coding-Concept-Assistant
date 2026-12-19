@@ -1,0 +1,21 @@
+# Computer Networks - Core Study Notes
+
+## OSI Model (7 Layers)
+1. **Physical Layer**: Transmits raw bits over cables, fiber, or radio signals.
+2. **Data Link Layer**: Framing, MAC addressing, error detection (CRC), switches.
+3. **Network Layer**: Logical IP addressing and packet routing across networks (routers).
+4. **Transport Layer**: End-to-end communication, segmentation, reliability, and ports (TCP, UDP).
+5. **Session Layer**: Establishes, manages, and terminates communication sessions.
+6. **Presentation Layer**: Data formatting, encryption/decryption (TLS), compression.
+7. **Application Layer**: Network services for end-user apps (HTTP, DNS, SMTP, FTP, SSH).
+
+---
+
+## TCP vs UDP
+- **TCP (Transmission Control Protocol)**: Connection-oriented (uses the 3-way handshake: SYN, SYN-ACK, ACK), reliable delivery via acknowledgments and retransmissions, preserves packet order, performs flow control and congestion control. Used for HTTP/HTTPS, SSH, SMTP, and file transfers.
+- **UDP (User Datagram Protocol)**: Connectionless, lightweight, no guaranteed delivery or ordering, very low latency. Used for live video streaming, VoIP, online gaming, and DNS queries.
+
+---
+
+## HTTP vs HTTPS
+HTTP transfers data in plain text (default port 80). HTTPS wraps HTTP inside **TLS (Transport Layer Security)** (default port 443), providing encryption, data integrity, and server authentication via digital certificates issued by Certificate Authorities (CAs).

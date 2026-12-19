@@ -1,0 +1,30 @@
+# Database Management Systems (DBMS) - Core Study Notes
+
+## ACID Properties of Transactions
+A transaction is a logical unit of database work that must maintain data consistency even during crashes or concurrent access.
+- **Atomicity**: All operations in a transaction succeed together, or all are rolled back ("all or nothing").
+- **Consistency**: A transaction moves the database from one valid state to another, respecting all constraints, triggers, and integrity rules.
+- **Isolation**: Concurrent transactions execute without interfering with each other; intermediate states are hidden.
+- **Durability**: Once a transaction is committed, its changes survive power failures or crashes (typically via Write-Ahead Logging / WAL).
+
+---
+
+## Database Normalization
+Normalization reduces data redundancy and eliminates insertion, update, and deletion anomalies.
+- **1NF (First Normal Form)**: Every column holds atomic (indivisible) values, and there are no repeating groups.
+- **2NF (Second Normal Form)**: Satisfies 1NF and has no partial dependencies (every non-prime attribute depends on the whole primary key, not just part of a composite key).
+- **3NF (Third Normal Form)**: Satisfies 2NF and has no transitive dependencies (non-key attributes must not depend on other non-key attributes).
+- **BCNF (Boyce-Codd Normal Form)**: A stricter form of 3NF where for every non-trivial functional dependency X -> Y, X must be a super key.
+
+---
+
+## SQL Joins
+- **INNER JOIN**: Returns only rows that have matching values in both tables.
+- **LEFT JOIN (LEFT OUTER JOIN)**: Returns all rows from the left table and matched rows from the right table (NULL if no match).
+- **RIGHT JOIN**: Returns all rows from the right table and matched rows from the left table.
+- **FULL OUTER JOIN**: Returns all rows when there is a match in either table.
+
+---
+
+## Indexing and B+ Trees
+Indexes speed up read queries (SELECT, WHERE, JOIN) at the cost of extra disk space and slightly slower writes (INSERT, UPDATE, DELETE). Most relational databases (PostgreSQL, MySQL InnoDB) implement indexes using **B+ Trees** because B+ Trees keep keys sorted, have high fan-out (low tree height), and link leaf nodes for fast range scans.

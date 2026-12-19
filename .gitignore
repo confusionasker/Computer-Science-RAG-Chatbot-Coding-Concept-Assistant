@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# ChromaDB & runtime data (preserve folder structure with .gitkeep)
+backend/chroma_db/*
+!backend/chroma_db/.gitkeep
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+backend/data/cs_rag.db
+backend/data/cs_rag.db-journal
+backend/data/cs_rag.db-wal
+backend/data/cs_rag.db-shm
+backend/data/*.log
+backend/logs/
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.production
+*.local
+npm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

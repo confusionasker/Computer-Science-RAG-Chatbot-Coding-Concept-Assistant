@@ -1,0 +1,29 @@
+# Operating Systems - Core Study Notes
+
+## Process vs Thread
+- A **Process** is an independent program in execution with its own virtual address space, file descriptors, code, data, heap, and stack. Context switching between processes is heavier because the OS must switch page tables and flush/invalidate caches.
+- A **Thread** is the smallest unit of CPU execution inside a process. Threads of the same process share code, heap, and open files, while each thread has its own stack and CPU registers. Thread context switching is much faster than process context switching.
+
+---
+
+## Deadlocks and Coffman Conditions
+A **Deadlock** happens when two or more processes wait indefinitely for resources held by one another. All four **Coffman conditions** must hold simultaneously for a deadlock to occur:
+1. **Mutual Exclusion**: At least one resource must be held in a non-shareable mode.
+2. **Hold and Wait**: A process holds at least one resource while waiting for another.
+3. **No Preemption**: Resources cannot be forcibly taken away; they must be released voluntarily.
+4. **Circular Wait**: A closed cycle of processes exists where each waits for a resource held by the next.
+
+Deadlock handling approaches include Prevention (breaking one condition), Avoidance (Banker's Algorithm), Detection and Recovery, and Ignorance (Ostrich algorithm).
+
+---
+
+## CPU Scheduling Algorithms
+- **FCFS (First-Come, First-Served)**: Non-preemptive; simple FIFO queue; suffers from the convoy effect.
+- **SJF / SRTF (Shortest Job First / Shortest Remaining Time First)**: Minimizes average waiting time but risks starvation of long jobs.
+- **Round Robin (RR)**: Preemptive with a fixed time quantum; fair and ideal for time-sharing systems.
+- **Priority Scheduling**: Runs highest-priority process first; aging prevents starvation.
+
+---
+
+## Virtual Memory and Paging
+Virtual memory allows processes to use more memory than physically available RAM by mapping virtual addresses to physical frames through a **Page Table**. The **TLB (Translation Lookaside Buffer)** caches recent virtual-to-physical translations for fast lookup. When a referenced page is not in RAM, a **Page Fault** occurs and the OS loads it from swap/disk, potentially evicting a page via LRU, FIFO, or Optimal replacement.
